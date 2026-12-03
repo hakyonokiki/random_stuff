@@ -1,0 +1,1 @@
+demo = box(2.4, 1.8, 0.6) | bevel(vertical, 0.12) | cut(cyl(0.35, 1.0)) | mat("lime", color=(0.44, 0.76, 0.23), roughness=0.6)

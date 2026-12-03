@@ -1,0 +1,12 @@
+{
+  "name": "forma-viewer-android",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build:web": "node build-web.mjs" },
+  "dependencies": {
+    "forma-3d": "0.4.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

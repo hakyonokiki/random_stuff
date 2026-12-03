@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self' blob: data:; img-src blob: data:">
+  <title>Forma Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <div id="viewport" aria-label="Интерактивная 3D-модель"></div>
+    <div class="top">
+      <strong id="filename">Встроенный пример</strong>
+      <span id="status" role="status">Загрузка…</span>
+    </div>
+    <div class="bottom">
+      <span>Палец: поворот · Два пальца: масштаб</span>
+      <button id="reset" type="button" disabled>Сбросить вид</button>
+    </div>
+  </main>
+</body>
+</html>
