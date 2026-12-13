@@ -1,0 +1,57 @@
+name: Ночной маршрут — публикация APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег существующего черновика релиза
+        required: true
+        type: string
+      apk_base64:
+        description: Подписанный APK в Base64
+        required: true
+        type: string
+      apk_sha256:
+        description: SHA-256 подписанного APK
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: night-route-release-${{ inputs.tag }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверить APK и опубликовать релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          APK_BASE64: ${{ inputs.apk_base64 }}
+          APK_SHA256: ${{ inputs.apk_sha256 }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^night-route-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$APK_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]
+
+          version="${TAG#night-route-v}"
+          apk="$RUNNER_TEMP/night-route-$version.apk"
+          printf '%s' "$APK_BASE64" | base64 --decode > "$apk"
+          printf '%s  %s\n' "$APK_SHA256" "$apk" | sha256sum --check
+
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          if [[ ! -x "$tools/apksigner" ]]; then
+            sdkmanager 'build-tools;35.0.0'
+          fi
+          "$tools/apksigner" verify --print-certs "$apk" |
+            grep -Fx 'Signer #1 certificate SHA-256 digest: 37965fa0de32adcd2c7a6e76cc8910b0a4e954f8395546cbf5c4bb166e80d61e'
+          "$tools/aapt2" dump badging "$apk" |
+            grep -F "package: name='app.nightroute.runner'" |
+            grep -F "versionName='$version'"
+
+          gh release upload "$TAG" "$apk" --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
