@@ -16,6 +16,7 @@
 | [`mail-audit/`](mail-audit) | **mail-audit** | Выгрузка рабочей почты Mail.ru и анализ потока писем: кто пишет, о чём, скорость ответов, доля рутины | Скрипты, сборок нет |
 | [`pushup-duel/`](pushup-duel) | **PushDuel** | Telegram Mini App: онлайн-дуэли на отжиманиях, повторы считает камера (MediaPipe Pose). Рейтинг, кланы, пояса чемпионов и турнир недели, голографические наклейки на карточку, боевой пропуск за Telegram Stars с подарками, скины поверх тела. Next.js + WebSocket на одном сервере, Dockerfile | Сборок нет, Docker-образ собирается из папки |
 | [`vibrate-tg/`](vibrate-tg) | **Vibrate** | Telegram Mini App: телефон вибрирует раз в секунду, экран не гаснет; кнопка «Стоп/Старт». Маленький Node.js-сервер и Dockerfile | Сборок нет |
+| [`triple-dash/`](triple-dash) | **Triple Dash** | Android-игра: бесконечный раннер в стиле Subway Surfers — человечек бежит по трём линиям, собирает монетки, прыгает, делает подкат и увёртывается от препятствий. Свайпы: ← → линия, ↑ прыжок, ↓ подкат | APK в релизе [`triple-dash-latest`](../../releases/tag/triple-dash-latest) |
 
 ## Сборки
 
@@ -28,6 +29,7 @@
 | `limit-pulse.yml` | Limit Pulse | push и PR с изменениями в `limit-pulse/`; публикация — вручную | Релиз `limit-pulse-v<версия>` из заранее подписанного APK |
 | `rutv.yml` | RuTV | push и PR с изменениями в `rutv/` | Предрелиз `apk-latest` (только из `main`) |
 | `intergalactic-tv.yml` | Intergalactic TV | push и PR с изменениями в `intergalactic-tv/` | Предрелиз `intergalactic-tv-latest` (только из `main`) |
+| `triple-dash.yml` | Triple Dash | push и PR с изменениями в `triple-dash/` | Предрелиз `triple-dash-latest` (только из `main`) |
 | `flowvoice.yml` | FlowVoice | push с изменениями в `flowvoice/` | Предрелиз `flowvoice-latest` (только из `main`) |
 | `scan-to-1c.yml` | Сканы → 1С | push в `main` и PR с изменениями в `scan-to-1c/`, тег `scan2onec-v*` | Релиз `scan2onec-v<версия>` |
 | `pushup-duel.yml` | PushDuel | push и PR с изменениями в `pushup-duel/` | Ничего: тесты, сборка Next.js и Docker-образа |
