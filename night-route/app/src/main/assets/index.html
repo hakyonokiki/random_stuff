@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11142b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Ночной маршрут</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="runner.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="Ночной маршрут">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="hud" hidden>
+      <div class="readouts">
+        <div class="readout"><span>ДИСТАНЦИЯ</span><strong id="distance">0 м</strong></div>
+        <div class="readout coin-readout"><span>МОНЕТЫ</span><strong><i class="coin" aria-hidden="true"></i><b id="coins">0</b></strong></div>
+      </div>
+      <button id="pause" class="icon" aria-label="Пауза"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+    </div>
+    <div id="hint" hidden>← → Полосы &nbsp; ↑ Прыжок &nbsp; ↓ Подкат</div>
+    <section id="menu" class="overlay">
+      <header class="title">
+        <h1>НОЧНОЙ<br><em>МАРШРУТ</em></h1>
+        <p>Собирай монеты и обходи препятствия.</p>
+      </header>
+      <div class="menu-bottom">
+        <button id="start" class="primary">Начать забег <span aria-hidden="true">→</span></button>
+        <div class="controls" aria-label="Управление свайпами">
+          <div><b aria-hidden="true">← →</b><span>Полосы</span></div>
+          <div><b aria-hidden="true">↑</b><span>Прыжок</span></div>
+          <div><b aria-hidden="true">↓</b><span>Подкат</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="overlay dialog" hidden aria-labelledby="results-title">
+      <div class="card">
+        <h2 id="results-title">Забег окончен</h2>
+        <p id="crash-tip"></p>
+        <div class="stats">
+          <div><span>Дистанция</span><strong id="result-distance"></strong></div>
+          <div><span>Монеты</span><strong id="result-coins"></strong></div>
+        </div>
+        <p id="best"></p>
+        <button id="retry" class="primary">Бежать снова <span aria-hidden="true">↻</span></button>
+        <button id="results-menu" class="secondary">В меню</button>
+      </div>
+    </section>
+    <section id="paused" class="overlay dialog" hidden aria-labelledby="pause-title">
+      <div class="card">
+        <h2 id="pause-title">Пауза</h2>
+        <button id="resume" class="primary">Продолжить <span aria-hidden="true">→</span></button>
+        <button id="pause-menu" class="secondary">В меню</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

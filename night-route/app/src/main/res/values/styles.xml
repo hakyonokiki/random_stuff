@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ночной маршрут</string>
+    <style name="GameTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#11142B</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorAccent">#73F9DF</item>
+        <item name="android:navigationBarColor">#11142B</item>
+    </style>
+</resources>
